@@ -75,6 +75,9 @@
 <section class="ka-section ka-future"><h2>Budoucí akce <small>{{ n_fut }}</small></h2><p class="ka-note">Tyto nabídky ještě nezačaly platit.</p>{{ grid(fut) }}</section>
 {% endif %}
 
+{% if letak_links %}
+<nav class="ka-chips" aria-label="Letáky"><span class="ka-chips-label">Celý leták:</span>{% for c, cn in letak_links %}<a class="ka-chip" href="/letaky/{{ c }}/">{{ cn }} leták</a>{% endfor %}</nav>
+{% endif %}
 {% if seo_text %}
 <section class="ka-section ka-text"><h2>{{ seo_h2 }}</h2>{% for para in seo_text %}<p>{{ para }}</p>{% endfor %}</section>
 {% endif %}

@@ -120,9 +120,12 @@ class Site:
     def sort_offers(self, items):
         return sorted(items, key=lambda o: (o["od"] > self.today, o.get("jednotkova_cena") or 1e9 if False else 0, o["cena"]))
 
-    def render(self, path, tpl, indexable=True, **ctx):
+    def render(self, path, tpl, indexable=True, canonical_path=None, **ctx):
         ctx.setdefault("robots", "index, follow" if indexable else "noindex, follow")
-        ctx["canonical"] = SITE + path
+        # 30. 11. 2026: duplicitní stránka (kategorie = typ produktu) -> canonical na typ a mimo sitemapu
+        ctx["canonical"] = SITE + (canonical_path or path)
+        if canonical_path:
+            indexable = False
         ctx["shell"] = self.shell
         page = self.env.get_template(tpl).render(**ctx)
         f = self.out / path.lstrip("/") / "index.html"
@@ -210,6 +213,11 @@ class Site:
                               history_key=k, related=[])
 
         MIN_X = 3   # category x chain / type x chain page only with enough offers (no thin pages)
+        # 30. 11. 2026: kategorie, která má stejné jméno jako typ produktu (Elektro, Hračky, Sport…), duplikovala titulek
+        # stránky typu (44 duplicit v crawlu 29. 11.) -> canonical z /akce/kategorie/<cs>/[<chain>/] na /akce/<typ>/[<chain>/].
+        tname = {t["nazev"].lower(): t["slug"] for t in TYPES}
+        dup_type = {cs: tname.get(cn.lower(), cs if cs in TYPE_BY_SLUG else None) for cs, cn in CATEGORIES}
+        dup_type = {cs: ts for cs, ts in dup_type.items() if ts and by_type.get(ts)}
         for cs, cn in CATEGORIES:
             items = by_cat.get(cs, [])
             if not items:
@@ -220,12 +228,16 @@ class Site:
                 per[o["retezec"]].append(o)
             links = [(f"{BASE}kategorie/{cs}/{c}/", chain_names[c], len(v)) for c, v in sorted(per.items(), key=lambda kv: -len(kv[1])) if len(v) >= MIN_X]
             self.listing_page(f"{BASE}kategorie/{cs}/", items, title=cn, h=cn.lower(), typ=None, products=[], types=types, category=cs,
-                              crumbs=[("Akce", BASE), (cn, "")], history_key=None, related=[], chain_links=links)
+                              crumbs=[("Akce", BASE), (cn, "")], history_key=None, related=[], chain_links=links,
+                              canonical_path=(f"{BASE}{dup_type[cs]}/" if cs in dup_type else None))
             for c, v in per.items():
                 if len(v) >= MIN_X:
+                    tc = dup_type.get(cs)
+                    tc_ok = tc and sum(1 for o in by_type.get(tc, []) if o["retezec"] == c) >= MIN_X
                     self.listing_page(f"{BASE}kategorie/{cs}/{c}/", v, title=f"{cn} {chain_names[c]}", h=f"{cn.lower()} v {chain_names[c]}",
                                       typ=None, products=[], category=cs, crumbs=[("Akce", BASE), (cn, f"{BASE}kategorie/{cs}/"), (chain_names[c], "")],
-                                      history_key=None, related=[], chain_links=[l for l in links if l[1] != chain_names[c]])
+                                      history_key=None, related=[], chain_links=[l for l in links if l[1] != chain_names[c]],
+                                      canonical_path=(f"{BASE}{tc}/{c}/" if tc_ok else None))
         for t in TYPES:
             per = defaultdict(list)
             for o in by_type.get(t["slug"], []):
@@ -301,7 +313,7 @@ class Site:
         return out
 
     def listing_page(self, path, items, *, title, h, typ, products, crumbs, history_key, related, types=None, category=None,
-                     chain=None, chain_name=None, brand=None, group_by_cat=False, chain_links=None):
+                     chain=None, chain_name=None, brand=None, group_by_cat=False, chain_links=None, canonical_path=None):
         now = [o for o in items if o["od"] <= self.today]
         fut = [o for o in items if o["od"] > self.today]
         now = sorted(now, key=lambda o: (o["cena"] if not o.get("jednotkova_cena") else o["cena"], o["retezec"]))
@@ -316,7 +328,11 @@ class Site:
         if chain:
             seo_title = f"{title}: {len(now)} {plural(len(now), 'nabídka', 'nabídky', 'nabídek')} z letáku" + (f" | do {d_short(do)}" if do else "")
         elif cheapest:
-            seo_title = f"{title} v akci: od {kc(cheapest['cena'])} | {d_short(od)}–{d_short(do)}"
+            # 30. 11. 2026: dotazy „pivo v akci“, „káva akce tento týden“ — fráze + „tento týden“ + cena, do ~60 znaků
+            seo_title = next((v for v in (f"{title} v akci tento týden: od {kc(cheapest['cena'])} | {d_short(od)}–{d_short(do)}",
+                                          f"{title} v akci tento týden: od {kc(cheapest['cena'])}",
+                                          f"{title} v akci: od {kc(cheapest['cena'])} | {d_short(od)}–{d_short(do)}")
+                              if len(v) <= 60), f"{title} v akci: od {kc(cheapest['cena'])}")
         else:
             seo_title = f"{title} v akci – aktuálně není ve slevě"
         if cheapest and not chain:
@@ -385,7 +401,10 @@ class Site:
                 for i, o in enumerate(now[:20])]})
         if faq:
             graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in faq]})
-        self.render(path, "listing.html", indexable=indexable, schema={"@context": "https://schema.org", "@graph": graph},
+        # 30. 11. 2026: odkazy z produktu na huby letáků řetězců, kde je v akci (kuponmat.cz/letaky/<řetězec>/)
+        letak_links = [] if chain else [(c, n) for c, n in Counter((o["retezec"], o["retezec_nazev"]) for o in now).most_common() if c[0] in LETAK_CHAINS]
+        letak_links = [(c, nm) for (c, nm), _ in letak_links][:8]
+        self.render(path, "listing.html", indexable=indexable, canonical_path=canonical_path, letak_links=letak_links, schema={"@context": "https://schema.org", "@graph": graph},
                     seo_text=seo_text, seo_h2=seo_h2, og_image=(f"{SITE}{BASE}kat/{hero}.jpg" if hero and (ROOT / "static" / "kat" / f"{hero}.jpg").exists() else None), title=seo_title, description=desc, h1=(f"{title} v akci" if not chain else title),
                     name=title, h=h, now=[self.card(o) for o in now][:300], fut=[self.card(o) for o in fut][:120], n_now=len(now), n_fut=len(fut),
                     chains=chains.most_common(), cheapest=cheapest, best_unit=best_unit, od=od, do=do, typ=typ, products=products, crumbs=crumbs,
