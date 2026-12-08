@@ -108195,7 +108195,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-10-31",
-"do": "2027-01-29",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/lupilu-drevena-motoricka-hracka/p100395814",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Dřevěné hračky",
@@ -108203,7 +108203,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "163677ab269a"
+"id": "3c73ed86a6e9"
 },
 {
 "retezec": "lidl",
@@ -108283,7 +108283,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-10-31",
-"do": "2027-01-29",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/barbie-panenka-cutie-reveal-x-care-bears-series-2/p100396188",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Plyšové hračky",
@@ -108291,7 +108291,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "85531cef8f43"
+"id": "efdf62b36e4e"
 },
 {
 "retezec": "lidl",
@@ -108895,7 +108895,7 @@
 "cena": 89.9,
 "cena_bez": null,
 "puvodni_cena": 129.9,
-"sleva_pct": 30,
+"sleva_pct": null,
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-30",
@@ -109643,7 +109643,7 @@
 "cena": 349.9,
 "cena_bez": null,
 "puvodni_cena": 459.9,
-"sleva_pct": null,
+"sleva_pct": 23,
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-30",
@@ -109823,7 +109823,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-30",
-"do": "2027-02-28",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/lupilu-rc-auto-na-dalkove-ovladani-1-24/p100395554",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Elektronické hračky/Hračky na dálkové ovládání",
@@ -109831,7 +109831,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "fe45eb76d93d"
+"id": "edef63942249"
 },
 {
 "retezec": "lidl",
@@ -109933,7 +109933,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-30",
-"do": "2027-02-28",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/lupilu-dinosaurus-ve-vajicku/p100399855",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Dětské akční postavy a figurky",
@@ -109941,7 +109941,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "251a56278dab"
+"id": "280fec917d88"
 },
 {
 "retezec": "lidl",
@@ -110039,7 +110039,7 @@
 "cena": 69.9,
 "cena_bez": null,
 "puvodni_cena": 119.9,
-"sleva_pct": 41,
+"sleva_pct": null,
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-12-07",
@@ -110438,14 +110438,14 @@
 "nazev": "Mango",
 "znacka": null,
 "baleni": "kus",
-"cena": 19.9,
+"cena": 24.9,
 "cena_bez": null,
 "puvodni_cena": 34.9,
-"sleva_pct": 42,
+"sleva_pct": 28,
 "jednotka_text": null,
 "podminka": null,
-"od": "2026-12-04",
-"do": "2026-12-09",
+"od": "2026-12-08",
+"do": "2026-12-24",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/mango/p11029883",
 "kat_retezce": "F+V",
@@ -110453,7 +110453,7 @@
 "retezec_nazev": "Lidl",
 "typ": "ovoce",
 "kategorie": "ovoce-a-zelenina",
-"id": "150befa1459e"
+"id": "a970a0a59179"
 },
 {
 "retezec": "lidl",
@@ -110507,7 +110507,7 @@
 "cena": 249.9,
 "cena_bez": null,
 "puvodni_cena": 299.9,
-"sleva_pct": 16,
+"sleva_pct": null,
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-12-07",
@@ -111261,7 +111261,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-12-08",
-"do": "2027-03-05",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/funko-figurka-pop/p100413034",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Panenky/Panenky na hraní",
@@ -111269,7 +111269,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "8e28fcce38ea"
+"id": "35b3b4f1139a"
 },
 {
 "retezec": "lidl",
@@ -111349,7 +111349,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-30",
-"do": "2027-02-28",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/playmobil-stavebnice-skytrails-71969-starter-kit/p100412991",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Dětské stavebnice",
@@ -111357,7 +111357,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "242954fe3148"
+"id": "023c88b5b76b"
 },
 {
 "retezec": "lidl",
@@ -111415,7 +111415,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-30",
-"do": "2027-02-28",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/lupilu-stavebnicova-kytice-clippys/p100395027",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Dětské stavebnice",
@@ -111423,7 +111423,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "0cd700a01a2e"
+"id": "8b99928ba624"
 },
 {
 "retezec": "lidl",
@@ -111437,7 +111437,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-30",
-"do": "2027-02-28",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/lupilu-lupiblox-stavebnice/p100395048",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Dětské stavebnice",
@@ -111445,7 +111445,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "370f7e364bae"
+"id": "50e828b16c93"
 },
 {
 "retezec": "lidl",
@@ -111459,7 +111459,7 @@
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-30",
-"do": "2027-02-28",
+"do": "2026-12-08",
 "zdroj": "web",
 "url": "https://www.lidl.cz/p/lupilu-drevena-zeleznice-montessori-podvodni-svet/p100412314",
 "kat_retezce": "Kategorie/Dětský svět/Hračky/Potřeby pro modeláře a modelové železnice",
@@ -111467,7 +111467,7 @@
 "retezec_nazev": "Lidl",
 "typ": "hracky",
 "kategorie": "hracky",
-"id": "380d48a2f43b"
+"id": "a6ff9edf5ef4"
 },
 {
 "retezec": "lidl",
@@ -111565,7 +111565,7 @@
 "cena": 119.9,
 "cena_bez": null,
 "puvodni_cena": 169.9,
-"sleva_pct": 29,
+"sleva_pct": null,
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-12-07",
@@ -111675,7 +111675,7 @@
 "cena": 329.9,
 "cena_bez": null,
 "puvodni_cena": 399.9,
-"sleva_pct": null,
+"sleva_pct": 17,
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-16",
@@ -111718,8 +111718,8 @@
 "baleni": null,
 "cena": 349.9,
 "cena_bez": null,
-"puvodni_cena": 436.9,
-"sleva_pct": 19,
+"puvodni_cena": 666.9,
+"sleva_pct": 47,
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-11-20",
