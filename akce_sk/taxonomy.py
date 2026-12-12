@@ -43,7 +43,9 @@ TYPES = [
 ]
 
 
-NOT_FOOD = ("kavovar", "mlync", "varna kanvica", "hrnek", "sporak", "chladnicka", "pracka", "vysavac", "robot")
+NOT_FOOD = ("kavovar", "mlync", "varna kanvica", "hrnek", "sporak", "chladnicka", "pracka", "vysavac", "robot",
+            # keyword traps seen in Billa/Terno/COOP leaflets: aftershave "voda", chips "zemiakove", fish "v oleji", deli salads
+            "po holeni", "lupienk", "chips", "lokse", " oleji", "lahodkovy salat")
 
 
 def classify(title: str) -> tuple[str, str] | None:
