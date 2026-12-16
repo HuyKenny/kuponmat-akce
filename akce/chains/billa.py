@@ -1,4 +1,4 @@
-"""Billa: tiles with a centred / right-aligned title (Axiforma-Black 7.5-9, some 11), details Axiforma-Medium 5.5-6.5
+"""Billa: tiles with a centred / right-aligned title (Axiforma-Black, 6.0 pt od letáku 16. 12. 2026, dřív 7.5-9/11), details Axiforma-Medium 5.5-6.5
 (package, "100 g = 9,95 Kč", "cena za 1 kg", "při koupi 1 ks 24,90"), price PoliticaCrossed-ExtraBold ~28 pt as one
 span "34,90" (red) with the old price as a small crossed "49,90 /" (8 pt) and the red "-50%" in Axiforma-Black 23.
 Multi-buy tiles carry Axiforma-Black micro labels ("OD 2 KS" / "PŘI KOUPI", "KUPTE 3 / ZAPLAŤTE 2", "1 + 1") that are read
@@ -109,7 +109,7 @@ class BillaLayout(Layout):
 LAYOUT = BillaLayout(
     chain="billa",
     title_font=r"Axiforma-Black",
-    title_size=(7, 11.5),
+    title_size=(5.8, 11.5),
     detail_font=r"Axiforma-Medium",
     detail_size=(5, 7.6),
     detail_gap=75,
