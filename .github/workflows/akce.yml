@@ -41,11 +41,13 @@ jobs:
           npm i --no-save --silent puppeteer-core@23.11.1
           echo "CHROME_PATH=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
       - name: Site shell (header/footer of kuponmat.cz)
+        env:
+          X_MALINA_WARM: ${{ secrets.X_MALINA_WARM }}
         run: |
           mkdir -p cache
           CACERT="$(python3 -m certifi)"
-          curl -f --retry 3 --cacert "$CACERT" -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html \
-            || curl -f --retry 3 --cacert "$CACERT" --resolve kuponmat.cz:443:89.221.213.39 -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html
+          curl -f --retry 3 --cacert "$CACERT" -H "x-malina-warm: $X_MALINA_WARM" -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html \
+            || curl -f --retry 3 --cacert "$CACERT" --resolve kuponmat.cz:443:89.221.213.39 -H "x-malina-warm: $X_MALINA_WARM" -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html
           grep -q "</main>" cache/shell.html
       - name: Collect offers
         if: ${{ !inputs.quick }}
