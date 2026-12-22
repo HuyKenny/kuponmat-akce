@@ -43,8 +43,9 @@ jobs:
       - name: Site shell (header/footer of kuponmat.cz)
         run: |
           mkdir -p cache
-          curl -sf --retry 3 -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html \
-            || curl -sf --retry 3 --resolve kuponmat.cz:443:89.221.213.39 -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html
+          CACERT="$(python3 -m certifi)"
+          curl -f --retry 3 --cacert "$CACERT" -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html \
+            || curl -f --retry 3 --cacert "$CACERT" --resolve kuponmat.cz:443:89.221.213.39 -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html
           grep -q "</main>" cache/shell.html
       - name: Collect offers
         if: ${{ !inputs.quick }}
