@@ -69,6 +69,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "data $(date -u +%F-%H%M)" || true
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data
+      - name: Publish /akce/ for the kuponmat.cz Cloudflare Pages build (release "site")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar -C dist -czf "$RUNNER_TEMP/akce.tar.gz" akce
+          gh release view site >/dev/null 2>&1 || gh release create site --title "akce dist for kuponmat.cz" \
+            --notes "Built /akce/ section; HuyKenny/kuponmat-cz (site.yml) merges it into the Pages deploy." --latest=false
+          gh release upload site "$RUNNER_TEMP/akce.tar.gz" --clobber
       - name: Deploy (FTP, changed files only)
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
