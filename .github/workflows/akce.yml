@@ -1,5 +1,6 @@
 name: akce
-# kuponmat.cz/akce — promo prices from leaflet PDFs + chain websites (no AI), static pages, FTP deploy.
+# kuponmat.cz/akce — promo prices from leaflet PDFs + chain websites (no AI), static pages, published as release
+# site/akce.tar.gz; HuyKenny/kuponmat-cz (Cloudflare Pages) merges it into its deploy within 30 min.
 #   03:10 Prague  full run (all sources, crops, history)
 #   07:40 Prague  light run (new Wednesday/Thursday leaflets appear in the morning)
 #   manual quick=true: no download, rebuild HTML from the last data and upload the changes (fast path for fixes)
@@ -46,8 +47,7 @@ jobs:
         run: |
           mkdir -p cache
           CACERT="$(python3 -m certifi)"
-          curl -f --retry 3 --cacert "$CACERT" -H "x-malina-warm: $X_MALINA_WARM" -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html \
-            || curl -f --retry 3 --cacert "$CACERT" --resolve kuponmat.cz:443:89.221.213.39 -H "x-malina-warm: $X_MALINA_WARM" -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html
+          curl -f --retry 3 --cacert "$CACERT" -H "x-malina-warm: $X_MALINA_WARM" -A "Mozilla/5.0 (compatible; KuponmatAkce/1.0)" https://kuponmat.cz/letaky/ -o cache/shell.html
           grep -q "</main>" cache/shell.html
       - name: Collect offers
         if: ${{ !inputs.quick }}
@@ -69,6 +69,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "data $(date -u +%F-%H%M)" || true
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:data
+      - name: Changed pages (against the last published release)
+        run: python -m tools.changed_vs_release dist
       - name: Publish /akce/ for the kuponmat.cz Cloudflare Pages build (release "site")
         env:
           GH_TOKEN: ${{ github.token }}
@@ -77,14 +79,6 @@ jobs:
           gh release view site >/dev/null 2>&1 || gh release create site --title "akce dist for kuponmat.cz" \
             --notes "Built /akce/ section; HuyKenny/kuponmat-cz (site.yml) merges it into the Pages deploy." --latest=false
           gh release upload site "$RUNNER_TEMP/akce.tar.gz" --clobber
-      - name: Deploy (FTP, changed files only)
-        env:
-          FTP_HOST: ${{ secrets.FTP_HOST }}
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_PORT: ${{ secrets.FTP_PORT }}
-          FTP_ROOT: /domains/kuponmat.cz
-        run: python -m tools.deploy
       - name: Cloudflare purge + IndexNow
         env:
           CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
