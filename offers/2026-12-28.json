@@ -80341,10 +80341,10 @@
 "nazev": "DUNLOPILLO Celoroční přikrývka Life Premium",
 "znacka": "DUNLOPILLO",
 "baleni": null,
-"cena": 729.9,
+"cena": 979.9,
 "cena_bez": null,
-"puvodni_cena": 899.9,
-"sleva_pct": 18,
+"puvodni_cena": 1119.0,
+"sleva_pct": 12,
 "jednotka_text": null,
 "podminka": null,
 "od": "2026-12-22",
@@ -80356,7 +80356,7 @@
 "retezec_nazev": "Lidl",
 "typ": "domacnost-a-kuchyne",
 "kategorie": "domacnost",
-"id": "b5b1474b1454"
+"id": "b71cf652e198"
 },
 {
 "retezec": "lidl",
